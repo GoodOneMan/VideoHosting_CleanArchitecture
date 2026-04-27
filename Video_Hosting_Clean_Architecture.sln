@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.34928.147
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VideoHosting.Application", "VideoHosting.Application\VideoHosting.Application.csproj", "{235B7F6A-C8FD-4999-8630-9D8C2A278C53}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VideoHosting.Domain", "VideoHosting.Domain\VideoHosting.Domain.csproj", "{4C21CA7E-3D89-4145-93E2-AF05473C5EF5}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VideoHosting.Infrastructure", "VideoHosting.Infrastructure\VideoHosting.Infrastructure.csproj", "{5BF79CBF-BC6A-4C6D-89F8-6A87A0449C8E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VideoHosting.Web", "VideoHosting.Web\VideoHosting.Web.csproj", "{C027547C-EFEB-4E48-A407-0B293E33E300}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Элементы решения", "Элементы решения", "{9F9CC9B4-32D8-4CE2-BFFD-E50D73D80D02}"
+	ProjectSection(SolutionItems) = preProject
+		.gitattributes = .gitattributes
+		.gitignore = .gitignore
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{235B7F6A-C8FD-4999-8630-9D8C2A278C53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{235B7F6A-C8FD-4999-8630-9D8C2A278C53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{235B7F6A-C8FD-4999-8630-9D8C2A278C53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{235B7F6A-C8FD-4999-8630-9D8C2A278C53}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C21CA7E-3D89-4145-93E2-AF05473C5EF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C21CA7E-3D89-4145-93E2-AF05473C5EF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C21CA7E-3D89-4145-93E2-AF05473C5EF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C21CA7E-3D89-4145-93E2-AF05473C5EF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5BF79CBF-BC6A-4C6D-89F8-6A87A0449C8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BF79CBF-BC6A-4C6D-89F8-6A87A0449C8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BF79CBF-BC6A-4C6D-89F8-6A87A0449C8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BF79CBF-BC6A-4C6D-89F8-6A87A0449C8E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C027547C-EFEB-4E48-A407-0B293E33E300}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C027547C-EFEB-4E48-A407-0B293E33E300}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C027547C-EFEB-4E48-A407-0B293E33E300}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C027547C-EFEB-4E48-A407-0B293E33E300}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C8378EA3-BD19-48BD-A5CF-F3DE2D348788}
+	EndGlobalSection
+EndGlobal

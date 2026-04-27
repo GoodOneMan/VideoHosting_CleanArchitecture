@@ -1,0 +1,57 @@
+﻿@page "/videos/edit/{id:guid}"
+@using MediatR
+@using VideoHosting.Application.Videos.Commands
+@using VideoHosting.Application.Videos.Dtos
+@using VideoHosting.Application.Videos.Queries
+@inject IMediator Mediator
+@inject NavigationManager Navigation
+
+<h3>Редактировать видео</h3>
+
+@if (videoDto == null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <EditForm Model="@updateCommand" OnValidSubmit="@HandleSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="form-group">
+            <label>Название</label>
+            <InputText class="form-control" @bind-Value="updateCommand.Title" />
+        </div>
+
+        <div class="form-group">
+            <label>Описание</label>
+            <InputTextArea class="form-control" @bind-Value="updateCommand.Description" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="/videos" class="btn btn-secondary">Отмена</a>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private VideoDto? videoDto;
+    private UpdateVideoCommand updateCommand = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        videoDto = await Mediator.Send(new GetVideoByIdQuery { Id = Id });
+        if (videoDto != null)
+        {
+            updateCommand.Id = Id;
+            updateCommand.Title = videoDto.Title;
+            updateCommand.Description = videoDto.Description;
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        await Mediator.Send(updateCommand);
+        Navigation.NavigateTo("/videos");
+    }
+}

@@ -9,6 +9,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Application.Videos.Dtos;
+using VideoHosting.Domain.Enums;
 
 namespace VideoHosting.Application.Videos.Queries
 {
@@ -33,13 +34,13 @@ namespace VideoHosting.Application.Videos.Queries
         public async Task<List<VideoDto>> Handle(GetVideosListQuery request, CancellationToken cancellationToken)
         {
             var query = _context.Videos
-                .Where(v => v.Status == Enums.VideoStatus.Active)
+                .Where(v => v.Status == VideoStatus.Active)
                 .OrderByDescending(v => v.CreatedAt);
 
             if (request.PageNumber.HasValue && request.PageSize.HasValue)
             {
-                query = query.Skip((request.PageNumber.Value - 1) * request.PageSize.Value)
-                             .Take(request.PageSize.Value);
+                query = (query.Skip((request.PageNumber.Value - 1) * request.PageSize.Value)
+                             .Take(request.PageSize.Value)) as IOrderedQueryable<VideoHosting.Domain.Entities.Video>;
             }
 
             return await query

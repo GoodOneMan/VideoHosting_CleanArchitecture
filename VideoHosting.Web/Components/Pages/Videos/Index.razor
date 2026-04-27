@@ -1,0 +1,57 @@
+﻿@page "/videos"
+@using MediatR
+@using VideoHosting.Application.Videos.Commands
+@using VideoHosting.Application.Videos.Queries
+@using VideoHosting.Application.Videos.Dtos
+@inject IMediator Mediator
+
+<h3>Видеотека</h3>
+
+@if (videos == null)
+{
+    <p>Загрузка...</p>
+}
+else if (!videos.Any())
+{
+    <p>Видео пока нет. <a href="/videos/create">Загрузите первое видео</a></p>
+}
+else
+{
+    <div class="row">
+        @foreach (var video in videos)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@video.Title</h5>
+                        <p class="card-text">@video.Description</p>
+                        <a href="/videos/watch/@video.Id" class="btn btn-primary">Смотреть</a>
+                        <a href="/videos/edit/@video.Id" class="btn btn-secondary">Редактировать</a>
+                        <button class="btn btn-danger" @onclick="() => DeleteVideo(video.Id)">Удалить</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<VideoDto>? videos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadVideos();
+    }
+
+    private async Task LoadVideos()
+    {
+        videos = await Mediator.Send(new GetVideosListQuery { PageSize = 20 });
+        StateHasChanged();
+    }
+
+    private async Task DeleteVideo(Guid id)
+    {
+        await Mediator.Send(new DeleteVideoCommand { Id = id });
+        await LoadVideos();
+    }
+}

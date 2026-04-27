@@ -10,6 +10,7 @@ using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Application.Videos.Commands;
 using VideoHosting.Application.Videos.Dtos;
 using VideoHosting.Domain.Entities;
+using VideoHosting.Domain.Enums;
 
 namespace VideoHosting.Application.Videos.Queries
 {
@@ -34,7 +35,7 @@ namespace VideoHosting.Application.Videos.Queries
         public async Task<VideoDto> Handle(GetVideoByIdQuery request, CancellationToken cancellationToken)
         {
             var video = await _context.Videos
-                .FirstOrDefaultAsync(v => v.Id == request.Id && v.Status == Enums.VideoStatus.Active, cancellationToken);
+                .FirstOrDefaultAsync(v => v.Id == request.Id && v.Status == VideoStatus.Active, cancellationToken);
 
             if (video == null)
                 throw new NotFoundException(nameof(Video), request.Id);

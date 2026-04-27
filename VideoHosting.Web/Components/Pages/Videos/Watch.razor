@@ -1,0 +1,37 @@
+﻿@page "/videos/watch/{id:guid}"
+@using MediatR
+@using VideoHosting.Application.Videos.Dtos
+@using VideoHosting.Application.Videos.Queries
+@inject IMediator Mediator
+@inject NavigationManager Navigation
+
+<h3>Просмотр видео</h3>
+
+@if (video == null)
+{
+    <p>Загрузка информации...</p>
+}
+else
+{
+    <h4>@video.Title</h4>
+    <p>@video.Description</p>
+
+    <!-- HTML5 video player -->
+    <video controls style="width: 100%; max-width: 800px;">
+        <source src="@($"/api/video/stream/{video.Id}")" type="@video.ContentType" />
+        Ваш браузер не поддерживает видео.
+    </video>
+    
+    <br />
+    <a href="/videos" class="btn btn-secondary mt-3">Назад к списку</a>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private VideoDto? video;
+
+    protected override async Task OnInitializedAsync()
+    {
+        video = await Mediator.Send(new GetVideoByIdQuery { Id = Id });
+    }
+}

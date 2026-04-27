@@ -1,3 +1,5 @@
+using VideoHosting.Infrastructure;
+using VideoHosting.Infrastructure.Presistence;
 using VideoHosting.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,7 +8,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddInfrastructure(builder.Configuration);
+
 var app = builder.Build();
+
+// Ensure database created and migrations applied
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.EnsureCreated(); // для простоты; в production используйте migrations
+}
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="VideoHosting.Application/VideoHosting.Application.csproj" Id="1a5c20f3-5646-4ded-a0df-62fb3ab9448d" />
+  <Project Path="VideoHosting.Domain/VideoHosting.Domain.csproj" />
+  <Project Path="VideoHosting.Infrastructure/VideoHosting.Infrastructure.csproj" Id="d5bb49f8-b205-46ef-81db-fd4691319169" />
+  <Project Path="VideoHosting.Web/VideoHosting.Web.csproj" Id="a05aac59-b64a-4126-b928-db780856bbf9" />
+</Solution>

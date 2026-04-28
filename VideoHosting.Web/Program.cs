@@ -1,3 +1,6 @@
+using MediatR;
+using System.Reflection;
+using VideoHosting.Application.Common.Behaviours;
 using VideoHosting.Infrastructure;
 using VideoHosting.Infrastructure.Presistence;
 using VideoHosting.Web.Components;
@@ -9,6 +12,11 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddInfrastructure(builder.Configuration);
+
+//builder.Services.AddMediatR(cfg => {
+//    cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+//    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
+//});
 
 var app = builder.Build();
 

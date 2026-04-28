@@ -5,9 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Application.Videos.Commands;
 using VideoHosting.Domain.Entities;
+using VideoHosting.Domain.Enums;
 
 namespace VideoHosting.Application.Videos.Queries
 {
@@ -39,7 +41,7 @@ namespace VideoHosting.Application.Videos.Queries
         public async Task<VideoStreamResult> Handle(GetVideoStreamQuery request, CancellationToken cancellationToken)
         {
             var video = await _context.Videos
-                .FirstOrDefaultAsync(v => v.Id == request.VideoId && v.Status == Enums.VideoStatus.Active, cancellationToken);
+                .FirstOrDefaultAsync(v => v.Id == request.VideoId && v.Status == VideoStatus.Active, cancellationToken);
 
             if (video == null)
                 throw new NotFoundException(nameof(Video), request.VideoId);

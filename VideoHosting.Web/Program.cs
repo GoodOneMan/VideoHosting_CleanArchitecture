@@ -1,5 +1,6 @@
 using MediatR;
 using System.Reflection;
+using VideoHosting.Application;
 using VideoHosting.Application.Common.Behaviours;
 using VideoHosting.Infrastructure;
 using VideoHosting.Infrastructure.Presistence;
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 //builder.Services.AddMediatR(cfg => {

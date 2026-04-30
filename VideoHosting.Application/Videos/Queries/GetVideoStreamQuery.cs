@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using VideoHosting.Application.Common.Exceptions;
 using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Application.Videos.Commands;
 using VideoHosting.Domain.Entities;

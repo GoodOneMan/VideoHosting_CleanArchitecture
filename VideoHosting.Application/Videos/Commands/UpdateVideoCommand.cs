@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using FluentValidation;
 using MediatR;
+using VideoHosting.Application.Common.Exceptions;
 using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Domain.Entities;
 using VideoHosting.Domain.Enums;
@@ -50,12 +51,9 @@ namespace VideoHosting.Application.Videos.Commands
             video.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync(cancellationToken);
+
         }
     }
 
-    // Базовое исключение NotFoundException (можно определить в Application.Common)
-    public class NotFoundException : Exception
-    {
-        public NotFoundException(string name, object key) : base($"Entity \"{name}\" ({key}) not found.") { }
-    }
+
 }

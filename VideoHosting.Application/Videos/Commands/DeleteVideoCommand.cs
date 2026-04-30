@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
+using VideoHosting.Application.Common.Exceptions;
 using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Domain.Entities;
 using VideoHosting.Domain.Enums;
@@ -40,6 +41,7 @@ namespace VideoHosting.Application.Videos.Commands
 
             // физическое удаление файла (опционально, можно отложить)
             await _fileStorage.DeleteFileAsync(video.FilePath, cancellationToken);
+
         }
     }
 }

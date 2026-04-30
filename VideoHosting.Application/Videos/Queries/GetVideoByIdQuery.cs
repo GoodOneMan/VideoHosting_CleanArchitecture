@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using AutoMapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using VideoHosting.Application.Common.Exceptions;
 using VideoHosting.Application.Common.Interfaces;
 using VideoHosting.Application.Videos.Commands;
 using VideoHosting.Application.Videos.Dtos;
@@ -14,8 +15,6 @@ using VideoHosting.Domain.Enums;
 
 namespace VideoHosting.Application.Videos.Queries
 {
-
-
     public class GetVideoByIdQuery : IRequest<VideoDto>
     {
         public Guid Id { get; set; }

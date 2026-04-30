@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using VideoHosting.Application.Videos.Commands;
 using VideoHosting.Application.Videos.Queries;
+using VideoHosting.Application.Common.Exceptions;
 
 namespace VideoHosting.Web.Controllers
 {
